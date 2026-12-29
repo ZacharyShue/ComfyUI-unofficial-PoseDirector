@@ -1,0 +1,386 @@
+{
+  "id": "838343e3-c681-4064-be05-5ad261bb6958",
+  "revision": 0,
+  "last_node_id": 7,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        20,
+        80
+      ],
+      "size": [
+        270,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "Image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Image",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "Mask",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "PD-sample.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "PD-sample.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "PDPromptPin",
+      "pos": [
+        390,
+        80
+      ],
+      "size": [
+        320,
+        165
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PDPromptPin"
+      },
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "localized_name": "pd_state",
+          "name": "pd_state",
+          "type": "STRING",
+          "widget": {
+            "name": "pd_state"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "color_map",
+          "name": "color_map",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "selected_mask",
+          "name": "selected_mask",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "moss_layout",
+          "name": "moss_layout",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "regions",
+          "name": "regions",
+          "type": "PD_REGION",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        null
+      ],
+      "widgets_values_named": {
+        "pd_state": "",
+        "编辑标注 · 已应用  880×1100": null
+      }
+    },
+    {
+      "id": 3,
+      "type": "PreviewImage",
+      "pos": [
+        790,
+        60
+      ],
+      "size": [
+        320,
+        310
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "Image",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "MaskToImage",
+      "pos": [
+        790,
+        490
+      ],
+      "size": [
+        140,
+        26
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "Mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "Image",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewImage",
+      "pos": [
+        990,
+        475
+      ],
+      "size": [
+        320,
+        310
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "inputs": [
+        {
+          "localized_name": "Image",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "PDRegionExport",
+      "pos": [
+        390,
+        410
+      ],
+      "size": [
+        283.43125,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PDRegionExport"
+      },
+      "inputs": [
+        {
+          "localized_name": "regions",
+          "name": "regions",
+          "type": "PD_REGION",
+          "link": 5
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MOSS Layout"
+      ],
+      "widgets_values_named": {
+        "format": "MOSS Layout"
+      }
+    },
+    {
+      "id": 7,
+      "type": "PreviewAny",
+      "pos": [
+        375,
+        560
+      ],
+      "size": [
+        360,
+        205
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      0,
+      "MASK"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      2,
+      4,
+      6,
+      0,
+      "PD_REGION"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}

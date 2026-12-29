@@ -1,0 +1,232 @@
+{
+  "format": "PD_STAGE",
+  "version": 8,
+  "studio": {
+    "color": "#d8d9d7",
+    "floor": true,
+    "shadows": true,
+    "plate": {
+      "fit": "cover",
+      "zoom": 100,
+      "dx": 0,
+      "dy": 0,
+      "opacity": 100,
+      "show": true,
+      "include": true
+    },
+    "selected": 1,
+    "props": [
+      {
+        "kind": "box",
+        "id": 1,
+        "name": "Bar",
+        "w": 1.1,
+        "h": 0.09,
+        "d": 0.08,
+        "x": 0,
+        "y": 1.09,
+        "z": 0.35,
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0,
+        "color": "#e46545",
+        "visible": true,
+        "grips": [
+          {
+            "uid": 1,
+            "name": "Left grip",
+            "point": [
+              0.20400000000000001,
+              0,
+              -0.5
+            ]
+          },
+          {
+            "uid": 2,
+            "name": "Right grip",
+            "point": [
+              -0.20400000000000001,
+              0,
+              -0.5
+            ]
+          }
+        ],
+        "bundle": 1
+      },
+      {
+        "kind": "column",
+        "id": 2,
+        "name": "Plate 1",
+        "w": 0.42,
+        "h": 0.08,
+        "d": 0.42,
+        "x": -0.47,
+        "y": 0.925,
+        "z": 0.35,
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 90,
+        "color": "#586574",
+        "visible": true,
+        "bundle": 1
+      },
+      {
+        "kind": "column",
+        "id": 3,
+        "name": "Plate 2",
+        "w": 0.42,
+        "h": 0.08,
+        "d": 0.42,
+        "x": 0.47,
+        "y": 0.925,
+        "z": 0.35,
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 90,
+        "color": "#586574",
+        "visible": true,
+        "bundle": 1
+      }
+    ]
+  },
+  "grip": {
+    "gripMode": "dual",
+    "gripTarget": "g1",
+    "gripSource": "palmL",
+    "gripPeer": "1",
+    "gripPoint": "g2",
+    "gripOther": "palmR"
+  },
+  "unit": "m",
+  "scene": "human",
+  "actors": [
+    {
+      "id": 1,
+      "rig": "PD17",
+      "name": "Person 01",
+      "color": "#c3c5c3",
+      "visible": true,
+      "height": 174.7,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "angles": {
+        "pelvis": [
+          0,
+          0,
+          0
+        ],
+        "waist": [
+          0,
+          0,
+          0
+        ],
+        "chest": [
+          0,
+          0,
+          0
+        ],
+        "neck": [
+          0,
+          0,
+          0
+        ],
+        "head": [
+          0,
+          0,
+          0
+        ],
+        "armL": [
+          0,
+          0,
+          10
+        ],
+        "elbowL": [
+          7,
+          0,
+          0
+        ],
+        "wristL": [
+          0,
+          0,
+          0
+        ],
+        "hipL": [
+          0,
+          6,
+          4
+        ],
+        "kneeL": [
+          0,
+          0,
+          0
+        ],
+        "ankleL": [
+          0,
+          0,
+          -4
+        ],
+        "armR": [
+          0,
+          0,
+          10
+        ],
+        "elbowR": [
+          7,
+          0,
+          0
+        ],
+        "wristR": [
+          0,
+          0,
+          0
+        ],
+        "hipR": [
+          0,
+          6,
+          4
+        ],
+        "kneeR": [
+          0,
+          0,
+          0
+        ],
+        "ankleR": [
+          0,
+          0,
+          -4
+        ]
+      }
+    }
+  ],
+  "detail": "standard",
+  "mono": false,
+  "activeId": 1,
+  "camera": {
+    "az": 12,
+    "el": 6,
+    "dist": 5.7,
+    "lens": 50,
+    "x": 0,
+    "y": 0.94,
+    "z": 0,
+    "roll": 0
+  },
+  "view": {
+    "az": 28,
+    "el": 9,
+    "dist": 3.15,
+    "lens": 44,
+    "x": 0,
+    "y": 0.92,
+    "z": 0,
+    "roll": 0
+  },
+  "book": [],
+  "size": {
+    "w": 1920,
+    "h": 1080,
+    "align": 1
+  }
+}

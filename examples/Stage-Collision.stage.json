@@ -1,0 +1,185 @@
+{
+  "format": "PD_STAGE",
+  "version": 8,
+  "studio": {
+    "color": "#d8d9d7",
+    "floor": true,
+    "shadows": true,
+    "plate": {
+      "fit": "cover",
+      "zoom": 100,
+      "dx": 0,
+      "dy": 0,
+      "opacity": 100,
+      "show": true,
+      "include": true
+    },
+    "selected": 2,
+    "props": [
+      {
+        "kind": "box",
+        "id": 1,
+        "name": "Crate",
+        "w": 0.52,
+        "h": 0.52,
+        "d": 0.52,
+        "x": 0.27,
+        "y": 0.15,
+        "z": 0.36,
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0,
+        "color": "#e46545",
+        "visible": true
+      },
+      {
+        "kind": "box",
+        "id": 2,
+        "name": "Blue box",
+        "w": 0.52,
+        "h": 0.52,
+        "d": 0.52,
+        "x": 0.69,
+        "y": 0.15,
+        "z": 0.36,
+        "yaw": 0,
+        "pitch": 0,
+        "roll": 0,
+        "color": "#5187aa",
+        "visible": true
+      }
+    ]
+  },
+  "unit": "m",
+  "scene": "human",
+  "actors": [
+    {
+      "id": 1,
+      "rig": "PD17",
+      "name": "Person 01",
+      "color": "#c3c5c3",
+      "visible": true,
+      "height": 174.7,
+      "x": -0.52,
+      "y": 0,
+      "z": 0,
+      "yaw": 0,
+      "angles": {
+        "pelvis": [
+          0,
+          0,
+          0
+        ],
+        "waist": [
+          0,
+          0,
+          0
+        ],
+        "chest": [
+          0,
+          0,
+          0
+        ],
+        "neck": [
+          0,
+          0,
+          0
+        ],
+        "head": [
+          0,
+          0,
+          0
+        ],
+        "armL": [
+          0,
+          0,
+          10
+        ],
+        "elbowL": [
+          7,
+          0,
+          0
+        ],
+        "wristL": [
+          0,
+          0,
+          0
+        ],
+        "hipL": [
+          0,
+          6,
+          4
+        ],
+        "kneeL": [
+          0,
+          0,
+          0
+        ],
+        "ankleL": [
+          0,
+          0,
+          -4
+        ],
+        "armR": [
+          0,
+          0,
+          10
+        ],
+        "elbowR": [
+          7,
+          0,
+          0
+        ],
+        "wristR": [
+          0,
+          0,
+          0
+        ],
+        "hipR": [
+          0,
+          6,
+          4
+        ],
+        "kneeR": [
+          0,
+          0,
+          0
+        ],
+        "ankleR": [
+          0,
+          0,
+          -4
+        ]
+      }
+    }
+  ],
+  "detail": "standard",
+  "mono": false,
+  "activeId": 1,
+  "camera": {
+    "az": 12,
+    "el": 6,
+    "dist": 5.7,
+    "lens": 50,
+    "x": 0,
+    "y": 0.94,
+    "z": 0,
+    "roll": 0
+  },
+  "view": {
+    "az": 28,
+    "el": 9,
+    "dist": 3.15,
+    "lens": 44,
+    "x": 0,
+    "y": 0.92,
+    "z": 0,
+    "roll": 0
+  },
+  "book": [],
+  "size": {
+    "w": 1920,
+    "h": 1080,
+    "align": 1
+  }
+}

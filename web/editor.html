@@ -1,0 +1,325 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ComfyUI-unofficial PoseDirector · Prompt Pin 0.3.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131419;color:#ececf2;font:14px/1.5 "Microsoft YaHei",sans-serif;--lime:#d3fa80;--line:#37383f}button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);background:#292a31;border-radius:7px;padding:7px 11px;min-width:0}button,select{cursor:pointer}button:hover{border-color:var(--lime)}button:disabled{opacity:.38;cursor:default}button.on,.primary{background:var(--lime);color:#171a11;font-weight:bold}input,textarea{background:#17181d;width:100%;resize:vertical}input:focus,textarea:focus{outline:1px solid var(--lime)}header,.row,footer{display:flex;align-items:center;gap:8px}header{padding:0 20px;height:64px;border-bottom:1px solid var(--line);background:#1c1d23}b{font-size:17px}em{color:var(--lime);font:bold 24px Georgia}small,label,footer{color:#afaeba;font-size:12px}.grow{flex:1}main{display:grid;grid-template-columns:245px 1fr 307px;height:calc(100dvh - 64px);min-height:600px}aside{display:flex;flex-direction:column;background:#1d1e24;overflow:auto;padding:16px;gap:12px}#layers{overflow:auto;min-height:140px;flex:1}.layer{display:flex;gap:7px;margin:3px 0;align-items:center;padding:7px;border-radius:6px;cursor:pointer;border:1px solid transparent}.layer:hover{background:#303137}.chosen{background:#343a2d;border-color:#899e60}.layer span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.layer button{background:none;border:0;padding:0 4px;color:#bdbdc5}.dot{width:11px;height:11px;border-radius:4px}.stage{display:flex;flex-direction:column;min-width:0}.bar{padding:12px;flex-wrap:wrap;justify-content:center}.board{position:relative;flex:1;background:radial-gradient(#303139 1px, transparent 1px) 0 0/18px 18px;min-height:250px}canvas{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);touch-action:none;box-shadow:0 10px 30px #0005;cursor:crosshair}footer{justify-content:center;padding:12px;flex-wrap:wrap}h3{font-size:14px;margin:0}hr{border:0;border-top:1px solid var(--line);width:100%}label{display:block}textarea,input{margin-top:4px}input[type=color]{height:36px;padding:3px}input[type=range]{accent-color:var(--lime);padding:0}#props{display:grid;gap:10px}#palette{display:flex;gap:7px}#palette button{flex:1;height:25px;padding:0}#toast{position:fixed;bottom:45px;left:50%;transform:translateX(-50%);color:#15160e;background:var(--lime);padding:9px 15px;border-radius:8px}dialog{background:#202127;color:white;border:1px solid var(--line);border-radius:14px;width:min(650px,94vw)}dialog::backdrop{background:#0009}#output{font:13px/1.55 Consolas,monospace;height:50vh}#help{padding:9px;background:#292a30;border-radius:6px}#file{display:none}#meta{font-family:monospace} @media(max-width:1060px){main{grid-template-columns:190px 1fr 245px}aside{padding:10px}header{padding:0 8px}header small{display:none}button{padding:6px}body{min-width:800px}}
+
+.bar{gap:5px;padding:9px 4px}.bar button,.bar select{padding:6px 8px;font-size:13px}
+#ring{border:1px solid white;outline:1px solid #161616;border-radius:50%;pointer-events:none;position:fixed;transform:translate(-50%,-50%);z-index:2}
+#controls{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 8px 8px}
+#controls label{display:flex;align-items:center;gap:5px}#controls input{width:94px}#controls span{color:var(--lime);min-width:44px}
+#controls[hidden]{display:none}#help{font-size:12px}#desc{height:72px}aside,#props{gap:9px}hr{margin:4px 0}
+#pdLocale{font-size:12px;white-space:nowrap;padding:5px 8px}
+:lang(en) button{white-space:normal;line-height:1.32}
+html[lang=en] header{gap:7px}
+html[lang=en] header button{font-size:12px}
+html[lang=en] #bodyPanel :is(.row,.actions,.tabs) button{padding:5px 4px}
+html[lang=en] #bodyPanel .param,html[lang=en] #bodyPanel #transforms .param{grid-template-columns:62px minmax(0,1fr) 63px}
+html[lang=en] #bodyPanel #parts button{font-size:11px;white-space:normal}
+html[lang=en] #bodyPanel #coreParts{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[lang=en] #bodyPanel #propModes{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[lang=en] #bodyPanel .row select{min-width:0}
+html[lang=en] #bodyPanel .row{flex-wrap:wrap}
+html[lang=en] #bodyPanel #propShelf button{font-size:11px}
+html[lang=en] #bodyPanel .param label,html[lang=en] aside .param label{white-space:normal;font-size:11px}
+html[lang=en] #followBox .row select{width:0}
+html[lang=en] #views button{font-size:10px;padding:4px 2px}
+html[lang=en] .bar{flex-wrap:wrap}
+html[lang=en] #controls:not([hidden]){flex-wrap:wrap}
+@media(min-width:1180px){html[lang=en] main:has(#bodyPanel){grid-template-columns:280px minmax(355px,1fr) 325px}}
+</style>
+<header><em>◈</em><b title="ComfyUI-unofficial PoseDirector">PoseDirector</b><small> /　Prompt Pin　0.3.1</small><small id=draftInfo title="仅在当前标签页保存，不含底图">会话草稿</small><div class=grow></div><button id=pdLocale title="English / 中文">EN / 中</button><button id=cancel>取消</button><button id=apply class=primary disabled>应用到节点</button><button hidden id=sample>弄臣示例</button><button id=open>导入标注</button><input type=file id=file accept=".json"><button id=save>保存工程</button><button id=exportBtn class=primary>导出提示词 ↗</button></header>
+<main><aside><div class=row><h3 class=grow>语义图层</h3><small id=count></small></div><div id=layers></div><small>点图层选择 · × 单独删除<br>Alt + 点击画面切换重叠区域</small><hr><label>全局提示词<textarea id=scene rows=4></textarea></label></aside>
+<section class=stage><div class="row bar"><button id=select>移动</button><button id=pin>＋ 点选</button><button id=brush>画色块</button><button id=restore title="补画当前层 (B)">补画</button><button id=erase title="擦除当前层 (E)">橡皮擦</button><button id=rect>框选</button><button id=lasso>套索</button><button id=undo title="Ctrl+Z">↶</button><button id=redo title="Ctrl+Y">↷</button><select id=mode><option>半透明色块</option><option>仅编号</option><option>纯色图</option><option>原图</option><option>当前遮罩</option></select></div>
+<div id=controls hidden><label>直径<input id=size type=range min=1 max=200 value=42><span id=diam></span></label><label>强度<input type=range min=1 max=100 value=100 id=strength><span id=power>100%</span></label><label>柔边<input type=range min=0 max=100 value=0 id=soft><span id=softVal>0%</span></label></div>
+<div id=ring hidden></div><div class=board><canvas id=c></canvas></div><footer><span id=hint></span><span id=meta></span></footer></section>
+<aside><div class=row><h3 class=grow>区域属性</h3><small id=number></small></div>
+<div id=props><label>名称<input id=title maxlength=80></label><label>局部提示词<textarea id=desc rows=4></textarea></label>
+<div class=row><label class=grow>外观色<input type=color id=color></label><small id=hex></small><button id=toggle>参与导出</button></div><div id=palette></div>
+<div id=radii><label>水平半径 · 像素<input type=range id=rx min=1></label><label>垂直半径 · 像素<input type=range id=ry min=1></label></div>
+<button id=remove>删除当前区域</button></div>
+<small id=help>框选和套索新建区域。橡皮擦、补画仅修改当前层，可切换到「当前遮罩」检查边缘。</small>
+<hr><h3>导出图像</h3><div class=row><button id=map class=grow>纯色色块</button><button id=mask class=grow>选区遮罩</button></div><button id=overlay>底图 + 色块（无编号）</button><small>仅在本机处理。工程含原图，分享前请检查内容。</small></aside></main>
+<dialog id=dlg><div class=row><select id=fmt><option>MOSS Layout</option><option>通用区域 JSON</option><option>自然语言</option></select><div class=grow></div><button id=closeBtn>关闭</button></div><p id=notes></p><textarea readonly id=output></textarea><div class=row><button id=copy>复制</button><button id=download class=primary>下载</button></div></dialog><div id=toast hidden></div>
+<script>
+function pdEnglish(){
+ const requested=new URLSearchParams(location.search).get('lang')
+ if(requested==='zh'||requested==='en')return requested==='en'
+ try{return localStorage.getItem('posedirector.language')!=='zh'}catch{return true}
+}
+
+const pdEN=pdEnglish()
+document.documentElement.lang=pdEN?'en':'zh-CN'
+if(pdEN){
+ const pdLabels={"仅在当前标签页保存，不含底图": "Saved in this tab only, without the image", "会话草稿": "Tab draft", "取消": "Cancel", "应用到节点": "Apply to node", "弄臣示例": "Jester demo", "导入标注": "Import", "保存工程": "Save project", "导出提示词 ↗": "Export prompts ↗", "语义图层": "Region layers", "点图层选择 · × 单独删除": "Select layer · × deletes one", "Alt + 点击画面切换重叠区域": "Alt-click to cycle through overlaps", "全局提示词": "Global prompt", "移动": "Move", "＋ 点选": "＋ Point", "画色块": "Paint", "补画当前层 (B)": "Add to layer (B)", "补画": "Add", "擦除当前层 (E)": "Erase from layer (E)", "橡皮擦": "Eraser", "框选": "Box", "套索": "Lasso", "半透明色块": "Overlay", "仅编号": "Numbers", "纯色图": "Flat color", "原图": "Source", "当前遮罩": "Mask", "直径": "Size", "强度": "Strength", "柔边": "Softness", "区域属性": "Region settings", "名称": "Name", "局部提示词": "Local prompt", "外观色": "Color", "参与导出": "Export", "水平半径 · 像素": "X radius · px", "垂直半径 · 像素": "Y radius · px", "删除当前区域": "Delete region", "框选和套索新建区域。橡皮擦、补画仅修改当前层，可切换到「当前遮罩」检查边缘。": "Box and Lasso create new regions. Add and Eraser change only the selected layer. Check edges in Mask view.", "导出图像": "Export image", "纯色色块": "Flat colors", "选区遮罩": "Selected mask", "底图 + 色块（无编号）": "Overlay without markers", "仅在本机处理。工程含原图，分享前请检查内容。": "Edited locally. Projects include the image. Review before sharing.", "通用区域 JSON": "Region JSON", "自然语言": "Plain text", "关闭": "Close", "复制": "Copy", "下载": "Download"}
+ const translate=t=>Object.hasOwn(pdLabels,t)?pdLabels[t]:t
+ const it=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+ while(it.nextNode()){
+  const n=it.currentNode
+  if(!n.parentNode.closest('script,style'))n.nodeValue=translate(n.nodeValue)
+ }
+ for(const el of document.querySelectorAll('[title],[aria-label],[placeholder]')){
+  for(const k of ['title','aria-label','placeholder'])if(el.hasAttribute(k))el.setAttribute(k,translate(el.getAttribute(k)))
+ }
+}
+document.getElementById('pdLocale').onclick=()=>{
+ const next=pdEN?'zh':'en'
+ if(!confirm(pdEN?'Switch to Chinese and reopen the editor? Unsaved changes will be lost. Save or apply first.\n切换到中文会重新打开编辑器，未保存的修改会丢失。':'切换为英文会重新打开编辑器，未保存的修改会丢失。请先保存或应用。\nSwitch to English and reopen? Unsaved edits will be lost.'))return
+ try{localStorage.setItem('posedirector.language',next)}catch{}
+ const u=new URL(location.href);u.searchParams.set('lang',next);location.replace(u.href)
+}
+document.getElementById('pdLocale').textContent=pdEN?'中文':'English'
+</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), c=$('c'),g=c.getContext('2d'), colors=['#e65746','#efad3e','#f9e7bf','#78ba9f','#4987da','#804bb3','#292637']
+let pic,source,data,active,tool='select',drag,historyBack=[],forward=[],last='',timer,dirty=false
+const W=()=>c.width,H=()=>c.height,short=()=>Math.min(W(),H()),cur=()=>data.regions.find(r=>r.id===active)
+function msg(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2600)}
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1100" viewBox="0 0 880 1100">
+<defs><linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#f5eee0"/><stop offset="1" stop-color="#c7beb1"/></linearGradient><linearGradient id="d"><stop stop-color="#464451"/><stop offset=".6" stop-color="#777482"/><stop offset="1" stop-color="#383743"/></linearGradient></defs>
+<rect width="880" height="1100" fill="url(#bg)"/><circle cx="440" cy="460" r="362" fill="#fffbef" opacity=".57"/><path d="M64 975H816M440 42V1058" stroke="#bdb5ab" fill="none" stroke-dasharray="5 8"/><ellipse cx="450" cy="996" rx="225" ry="14" fill="#645966" opacity=".2"/>
+<g fill="url(#d)" stroke="#413e49" stroke-width="5" stroke-linejoin="round">
+<path d="M393 567L461 601L370 782L304 953L269 934L301 755Z"/><path d="M441 585L517 553L645 732L633 781L540 957L507 942L569 766Z"/>
+<path d="M267 918L313 944L301 985Q178 1009 191 951Q210 976 267 918M511 922L552 947Q603 982 628 946Q639 1006 497 982Z"/>
+<path d="M362 331L254 440L156 361L134 389L236 514Q260 537 396 416M493 330L635 406L710 269L742 285L674 483L479 419"/>
+<path d="M133 396Q80 352 97 302L123 342L134 318L162 365ZM705 282Q685 249 715 211L749 223L745 291Z" fill="#ada9aa"/>
+<path d="M359 350L418 292L510 335L490 483L548 592L485 581L452 627L415 588L342 611L394 483Z"/>
+<path d="M397 358L438 411L477 355L441 324ZM438 411L403 458L435 497L472 450Z" fill="#bdb8b3"/>
+<path d="M388 481L496 472L505 516L375 527Z"/><path d="M416 486H456V514H416Z" fill="#dfdbd4"/>
+<circle cx="351" cy="362" r="58"/><circle cx="507" cy="352" r="58"/>
+<path d="M414 259L454 254L469 315L416 328Z"/><path d="M324 290L377 289L385 268L440 297L489 265L498 288L554 280L521 315L524 333L481 326L448 355L400 329L354 338Z" fill="#eae5da"/>
+<path d="M378 165Q369 249 423 279L459 277Q504 247 489 165Z" fill="#bcb8b7"/><path d="M395 212L411 193L425 215L411 233ZM449 213L463 190L479 209L464 233Z"/><path d="M421 250Q444 265 459 244" fill="none"/>
+<path d="M370 188Q329 76 278 141Q283 59 394 106Q415 31 491 64Q445 67 452 124Q539 53 585 151Q530 104 493 186Z"/>
+<path d="M371 179L493 165L496 195L372 207Z" fill="#aca8a9"/>
+<circle cx="278" cy="141" r="14"/><circle cx="491" cy="64" r="14"/><circle cx="585" cy="151" r="14"/></g></svg>`
+function demo(){let rows=[
+[430,132,136,63,(pdEN?"Jester cap":'弄臣帽'),(pdEN?"Red and black velvet cap with three gold bells":'红黑双色天鹅绒帽，三枚金铃'),0],[438,233,50,41,(pdEN?"Stage makeup":'舞台妆'),(pdEN?"White face paint with black diamonds near the eyes":'白色油彩，眼角绘黑色菱形'),2],[437,310,94,33,(pdEN?"Ruff":'褶皱领'),(pdEN?"Layered ivory ruff":'象牙白层叠拉夫领'),2],[505,357,57,55,(pdEN?"Right sleeve":'右侧泡泡袖'),(pdEN?"Crimson puff sleeve with gold piping":'深红蓬袖配金色滚边'),0],[128,354,29,39,(pdEN?"Left glove":'左侧手套'),(pdEN?"White silk glove":'白色丝绸手套'),2],[439,416,57,74,(pdEN?"Diamond costume":'菱格戏服'),(pdEN?"Fitted red and black diamond costume":'黑红菱形拼接紧身戏服'),6],[726,251,27,36,(pdEN?"Right bracelet":'右侧手饰'),(pdEN?"Gold bracelet":'佩戴金色手镯'),1],[439,500,63,23,(pdEN?"Belt":'腰带'),(pdEN?"Black leather belt with brass buckle":'黑色皮带与黄铜搭扣'),1],[307,842,24,69,(pdEN?"Stockings":'条纹袜'),(pdEN?"Red and white striped stockings":'红白条纹长袜'),0],[551,962,60,25,(pdEN?"Curled shoes":'卷翘舞鞋'),(pdEN?"Black pointed dance shoes":'黑色尖头舞鞋'),6]]
+loadPic('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),{scene:(pdEN?"A dancer plays a jester on a traditional theater stage, arms outstretched in a warm spotlight.":'古典剧院舞台，一名舞者正在演绎《弄臣》，双臂展开，暖色聚光灯。'),regions:rows.map(([x,y,a,b,name,desc,k],i)=>({id:i+1,x:x/880,y:y/1100,a:a/880,b:b/1100,name,desc,color:colors[k],enabled:true})),next:11})}
+function loadPic(url,d,changed=false){
+ if(!/^data:image\/(png|jpeg|webp);base64,/.test(url)&&url!=='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))throw Error()
+ let im=new Image()
+ im.onerror=()=>msg((pdEN?"Cannot read image":'底图读取失败'))
+ im.onload=()=>{
+ if(im.width*im.height>24000000||Math.max(im.width,im.height)>8192)return msg((pdEN?"Use up to 24 MP and 8192 pixels per side":'请将图片缩至 2400 万像素内，最长边 ≤ 8192'))
+ pic=im;source=url;c.width=im.width;c.height=im.height;data=d;active=d.regions[0]?.id;historyBack=[];forward=[];dirty=changed;if(changed)scheduleDraft();last='';$('size').max=Math.ceil(short()/2);$('size').value=Math.ceil(short()/20);$('mode').selectedIndex=0;active=d.regions.find(r=>r.id===wanted)?.id??active;wanted=null;setTool(active?'select':'pin');fit();sync();$('apply').disabled=false}
+ im.src=url
+}
+function fit(){let b=c.parentNode,k=Math.min((b.clientWidth-12)/W(),(b.clientHeight-12)/H());c.style.width=W()*k+'px';c.style.height=H()*k+'px';draw()}
+new ResizeObserver(fit).observe(c.parentNode)
+function snap(){return JSON.stringify([data,active])}
+function remember(key=''){dirty=true;scheduleDraft();if(!key||key!==last){historyBack.push(snap());if(historyBack.length>80)historyBack.shift()}last=key;forward=[];buttons()}
+function step(a,b){if(!a.length)return;b.push(snap());[data,active]=JSON.parse(a.pop());last='';dirty=true;scheduleDraft();sync()}
+function buttons(){$('undo').disabled=!historyBack.length;$('redo').disabled=!forward.length}
+$('undo').onclick=()=>step(historyBack,forward);$('redo').onclick=()=>step(forward,historyBack)
+function path(r){let p=new Path2D()
+ if(r.poly){for(let [x,y] of r.poly)p.lineTo(x*W(),y*H());p.closePath()}else if(r.pts){for(let [x,y] of r.pts)p.lineTo(x*W(),y*H());let [x,y]=r.pts.at(-1);if(r.pts.length===1)p.lineTo(x*W()+.001,y*H())}
+ else p.ellipse(r.x*W(),r.y*H(),r.a*W(),r.b*H(),0,0,Math.PI*2)
+ return p}
+function base(ctx,r,color){ctx.fillStyle=ctx.strokeStyle=color;ctx.lineCap=ctx.lineJoin='round';if(r.pts){ctx.lineWidth=r.size*short();ctx.stroke(path(r))}else ctx.fill(path(r))}
+// Composite each edited layer separately so erasure never punches through neighbouring regions.
+const scratch=document.createElement('canvas'),ink=scratch.getContext('2d',{willReadFrequently:true})
+function stamp(q,r,color,cut=false){
+ q.save();q.globalCompositeOperation=cut?'destination-out':'source-over';q.globalAlpha=r.strength??1
+ if(r.soft)q.filter='blur('+Math.min(100,r.size*short()*r.soft/4)+'px)'
+ base(q,r,color);q.restore()
+}
+function raster(r,color){
+ if(scratch.width!==W()||scratch.height!==H()){scratch.width=W();scratch.height=H()}
+ ink.clearRect(0,0,W(),H());stamp(ink,r,color)
+ for(let m of r.edits||[])stamp(ink,m,color,m.cut)
+ return scratch
+}
+function paint(ctx,r,color){
+ if(r.edits?.length||r.soft||r.strength<1)ctx.drawImage(raster(r,color),0,0)
+ else base(ctx,r,color)
+}
+function contains(r,u,v){
+ if(r.edits?.length||r.soft){raster(r,'white');return ink.getImageData(u,v,1,1).data[3]>0}
+ g.lineWidth=(r.size||0)*short();g.lineCap=g.lineJoin='round'
+ return r.pts?g.isPointInStroke(path(r),u,v):g.isPointInPath(path(r),u,v)
+}
+function draw(ctx=g,type=$('mode').selectedIndex){
+ if(!pic)return
+ ctx.clearRect(0,0,W(),H())
+ if(type===2||type===4){ctx.fillStyle=type===2?'#858585':'black';ctx.fillRect(0,0,W(),H())}else ctx.drawImage(pic,0,0)
+ if(type===4){if(cur())paint(ctx,cur(),'white');return}
+ if(type===3)return
+ if(type!==1){ctx.globalAlpha=type===2?1:.64;for(let r of data.regions)if(r.enabled)paint(ctx,r,r.color);ctx.globalAlpha=1}
+ if(type>=2)return
+ let k=W()/Math.max(1,c.clientWidth)
+ for(let r of [...data.regions.filter(r=>r!==cur()),cur()]){
+ if(!r)continue
+ let on=r===cur(),x=r.x*W(),y=r.y*H()
+ ctx.globalAlpha=r.enabled?1:.4
+ if(on&&!r.pts&&!r.edits?.length){ctx.strokeStyle='#172125';ctx.lineWidth=1.5*k;ctx.setLineDash([4*k,3*k]);ctx.stroke(path(r));ctx.setLineDash([])}
+ ctx.beginPath();ctx.arc(x,y,(on?14:11)*k,0,7);ctx.fillStyle=on?'#d3fa80':'#202026';ctx.fill();ctx.strokeStyle=on?'#222':'white';ctx.lineWidth=1.3*k;ctx.stroke()
+ ctx.font='bold '+11*k+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=on?'#111':'white';ctx.fillText(r.id,x,y);ctx.globalAlpha=1}
+}
+function choose(id){last='';active=id;sync()}
+function del(id){remember();data.regions=data.regions.filter(r=>r.id!==id);if(active===id)active=data.regions.at(-1)?.id;sync()}
+function layers(){let list=$('layers');list.replaceChildren();$('count').textContent=data.regions.length+(pdEN?(data.regions.length===1?" layer":" layers"):' 层')
+ for(let r of data.regions){
+ let el=document.createElement('div');el.className='layer'+(r===cur()?' chosen':'');el.style.opacity=r.enabled?1:.55;el.onclick=()=>choose(r.id)
+ el.innerHTML=(pdEN?"<i class=dot></i><small></small><span></span><button title=\"Delete layer\">×</button>":'<i class=dot></i><small></small><span></span><button title="单独删除">×</button>')
+ el.firstChild.style.background=r.color;el.children[1].textContent=r.id;el.children[2].textContent=r.name||(pdEN?"Untitled":'未命名');el.lastChild.onclick=e=>{e.stopPropagation();del(r.id)};list.append(el)}
+}
+function sync(){buttons();layers();$('scene').value=data.scene
+ let r=cur();$('props').style.display=r?'grid':'none';$('mask').disabled=!r;$('number').textContent=r?'#'+r.id+(r.pts?(pdEN?"　Brush":'　笔刷'):r.poly?(pdEN?"　Selection":'　选区'):(pdEN?"　Ellipse":'　椭圆')):(pdEN?"No selection":'暂无选择')
+ if(r){$('title').value=r.name;$('desc').value=r.desc;$('color').value=r.color;$('hex').textContent=r.color;$('radii').hidden=!!(r.pts||r.poly);$('toggle').textContent=r.enabled?(pdEN?"Enabled":'已启用'):(pdEN?"Disabled":'已停用')
+ for(let [id,v,max] of [['rx',r.a,W()],['ry',r.b,H()]]){$(id).max=max;$(id).value=Math.round(v*max)||1}}
+ $('meta').textContent=W()+' × '+H();$('diam').textContent=$('size').value+' px';draw()}
+$('size').oninput=()=>$('diam').textContent=$('size').value+' px'
+for(let [id,key] of Object.entries({title:'name',desc:'desc',color:'color',rx:'a',ry:'b',scene:'scene'})){
+ $(id).onblur=()=>last=''
+ $(id).oninput=e=>{remember(id);let v=e.target.value;(id==='scene'?data:cur())[key]=id==='rx'?v/W():id==='ry'?v/H():v;if(id==='color')$('hex').textContent=v;layers();draw()}}
+for(let color of colors){let b=document.createElement('button');b.style.background=color;b.title=color;b.onclick=()=>{remember();cur().color=color;sync()};$('palette').append(b)}
+$('toggle').onclick=()=>{remember();cur().enabled=!cur().enabled;sync()}
+$('remove').onclick=()=>del(active);$('mode').onchange=()=>draw()
+const hints={pin:(pdEN?"Click to add a region":'点击新增区域'),brush:(pdEN?"Each stroke adds a layer":'每笔新建一层'),restore:(pdEN?"Add to layer · B":'补画当前层 · B'),erase:(pdEN?"Erase this layer · E · Ctrl+Z undoes":'仅擦当前层 · E · 撤销 Ctrl+Z'),rect:(pdEN?"Drag between opposite corners":'拖动对角点新建矩形'),lasso:(pdEN?"Trace an outline. Release to close.":'拖动勾勒轮廓，松开自动闭合'),select:(pdEN?"Drag markers · Alt-click through layers":'拖动标记移动 · Alt + 点击穿透选择')}
+const painting=()=>['brush','restore','erase'].includes(tool)
+function setTool(t){tool=t;for(let id in hints)$(id).classList.toggle('on',t===id)
+ $('controls').hidden=false;$('ring').hidden=true;$('hint').textContent=hints[t]
+ if($('mode').selectedIndex===1&&painting())$('mode').selectedIndex=0
+ draw()}
+for(let id in hints)$(id).onclick=()=>setTool(id)
+$('strength').oninput=()=>$('power').textContent=$('strength').value+'%'
+$('soft').oninput=()=>$('softVal').textContent=$('soft').value+'%'
+function stroke(x,y){return {pts:[[x,y]],size:+$('size').value/short(),strength:+$('strength').value/100,soft:+$('soft').value/100}}
+function cursor(e){let o=$('ring');o.hidden=!painting()||!c.matches(':hover');if(o.hidden)return
+ o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';o.style.width=o.style.height=+$('size').value*c.clientWidth/W()+'px'}
+c.onpointerleave=()=>$('ring').hidden=true
+const clamp=(x,l=0,h=1)=>Math.max(l,Math.min(x,h))
+function pos(e){let b=c.getBoundingClientRect();return [clamp((e.clientX-b.left)/b.width),clamp((e.clientY-b.top)/b.height)]}
+c.onpointerdown=e=>{
+ if(e.button!==0||drag)return
+ if([2,3].includes($('mode').selectedIndex))return msg((pdEN?"Switch to Overlay or Mask to edit":'当前为预览，请切换到半透明色块或当前遮罩'))
+ if(document.activeElement instanceof HTMLElement)document.activeElement.blur();let [x,y]=pos(e);c.setPointerCapture(e.pointerId)
+ if(tool==='select'||e.altKey){
+ let u=x*W(),v=y*H(),hits=data.regions.filter(r=>{g.lineWidth=(r.size||0)*short();return Math.hypot(u-r.x*W(),v-r.y*H())<15*W()/c.clientWidth||contains(r,u,v)})
+ if(!hits.length)return
+ hits.sort((a,b)=>Math.hypot((a.x-x)*W(),(a.y-y)*H())-Math.hypot((b.x-x)*W(),(b.y-y)*H()))
+ let r=e.altKey?hits[(hits.indexOf(cur())+1)%hits.length]:(hits.includes(cur())&&Math.hypot(u-cur().x*W(),v-cur().y*H())<14*W()/c.clientWidth?cur():hits[0]);choose(r.id);if(!e.altKey)drag={x,y,r:structuredClone(r)};return}
+ if(tool==='erase'||tool==='restore'){
+ let r=cur();if(!r||!r.enabled)return msg((pdEN?"Select an enabled layer first":'请先选择一个已启用的图层'))
+ remember();let m={...stroke(x,y),cut:tool==='erase'};(r.edits??=[]).push(m);drag={line:m.pts};draw();return}
+ remember();let id=data.next++,r={id,x,y,a:short()*.06/W(),b:short()*.06/H(),enabled:true,name:(pdEN?"Region ":'区域 ')+id,desc:'',color:colors[(id-1)%colors.length]}
+ if(tool==='brush'){Object.assign(r,stroke(x,y));drag={line:r.pts}}
+ if(tool==='rect'||tool==='lasso'){r.poly=[[x,y]];drag={kind:tool,x,y}}
+ data.regions.push(r);choose(id);$('layers').scrollTop=$('layers').scrollHeight
+}
+c.onpointermove=e=>{cursor(e);if(!drag)return;let [x,y]=pos(e),r=cur()
+ if(drag.line)drag.line.push([x,y])
+ else if(drag.kind==='rect')r.poly=[[drag.x,drag.y],[x,drag.y],[x,y],[drag.x,y]]
+ else if(drag.kind==='lasso')r.poly.push([x,y])
+ else{let a=drag.r;if(!drag.moved){remember();drag.moved=true}
+ let pts=a.pts||a.poly||[[a.x,a.y]],dx=x-drag.x,dy=y-drag.y
+ for(let [u,v] of pts){dx=clamp(dx,-u,1-u);dy=clamp(dy,-v,1-v)}
+ r.x=a.x+dx;r.y=a.y+dy;let move=([u,v])=>[u+dx,v+dy]
+ if(a.pts)r.pts=pts.map(move)
+ if(a.poly)r.poly=pts.map(move)
+ if(a.edits)r.edits=a.edits.map(m=>({...m,pts:m.pts.map(move)}))}
+ draw()}
+c.onlostpointercapture=()=>{
+ if(drag?.kind){
+ let r=cur(),area=0,l=1,t=1,h=0,k=0
+ r.poly.forEach(([x,y],i)=>{let [u,v]=r.poly[(i+1)%r.poly.length];area+=x*v-y*u;l=Math.min(l,x);t=Math.min(t,y);h=Math.max(h,y);k=Math.max(k,x)})
+ if(Math.abs(area)*W()*H()<2){step(historyBack,forward);forward=[];buttons();msg((pdEN?"Drag a larger region":'拖动绘制一个有效区域'))}
+ else{r.x=(l+k)/2;r.y=(t+h)/2;draw()}}
+ drag=null}
+onkeydown=e=>{if(drag||$('dlg').open||['INPUT','TEXTAREA'].includes(e.target.tagName))return
+ if(!e.ctrlKey&&!e.altKey&&['e','b','v'].includes(e.key.toLowerCase()))setTool(({e:'erase',b:'restore',v:'select'})[e.key.toLowerCase()])
+ if(e.key==='Delete'&&cur())del(active)
+ if(e.ctrlKey&&['y','z'].includes(e.key.toLowerCase())){e.preventDefault();$(e.key==='y'||e.shiftKey?'redo':'undo').click()}}
+function box(r){
+ if(r.edits?.length||r.poly||r.soft){
+ raster(r,'white')
+ let l=W(),t=H(),h=0,k=0
+ for(let y=0;y<H();y+=256){
+ let buf=ink.getImageData(0,y,W(),Math.min(256,H()-y)).data
+ for(let j=3;j<buf.length;j+=4)if(buf[j]){
+ let i=j>>2,x=i%W(),v=y+Math.floor(i/W());if(x<l)l=x;if(x>=k)k=x+1;if(v<t)t=v;if(v>=h)h=v+1}}
+ return h?[t,l,h,k].map((n,i)=>n-Math.floor((i%2?W():H())/2)):null
+ }
+ let a=r.a*W(),b=r.b*H(),x=r.x*W(),y=r.y*H(),l=x-a,t=y-b,h=y+b,k=x+a
+ if(r.pts){a=r.size*short()/2;l=t=Infinity;h=k=-Infinity;for(let [u,v] of r.pts){l=Math.min(l,u*W()-a);k=Math.max(k,u*W()+a);t=Math.min(t,v*H()-a);h=Math.max(h,v*H()+a)}}
+ return [Math.floor(Math.max(0,t)),Math.floor(Math.max(0,l)),Math.ceil(Math.min(H(),h)),Math.ceil(Math.min(W(),k))].map((n,i)=>n-Math.floor((i%2?W():H())/2))}
+function preview(){let rows=data.regions.filter(r=>r.enabled&&(!r.edits?.length||box(r))),f=$('fmt').selectedIndex
+ $('notes').textContent=[W()+' × '+H()+(pdEN?" · Use the same output size. Boxes omit holes. Describe colors in text.":' · 请使用相同生成尺寸。区域取外接框，孔洞不保留，颜色请写进描述。'),(pdEN?"Coordinates use image width and height. Brush width uses the shorter side.":'形状坐标按宽高归一化，笔宽按短边归一化。'),(pdEN?"Enabled descriptions in layer order.":'按图层顺序整理已启用的描述。')][f]
+ $('output').value=f===2?[data.scene,...rows.map(r=>r.name+'，'+r.desc)].join('\n'):JSON.stringify(f===1?{version:2,width:W(),height:H(),scene:data.scene,regions:rows}:{summary:{caption:data.scene},items:rows.map(r=>({label:r.name||(pdEN?"Region ":'区域 ')+r.id,caption:r.desc||r.name,bbox:box(r)})),bbox_coord_space:'abs_centralized',bbox_format:'yxyx'},null,2)}
+$('exportBtn').onclick=()=>{preview();$('dlg').showModal()};$('fmt').onchange=preview;$('closeBtn').onclick=()=>$('dlg').close()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);$('copy').textContent=(pdEN?"Copied":'已复制');setTimeout(()=>$('copy').textContent=(pdEN?"Copy":'复制'),1500)}catch{$('output').select();$('notes').textContent=(pdEN?"Selected. Press Ctrl+C.":'已全选，按 Ctrl+C 复制')}}
+function send(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('download').onclick=()=>send(['MOSS.json','Regions.json','Prompt.txt'][$('fmt').selectedIndex],new Blob([$('output').value],{type:'text/plain;charset=utf-8'}))
+for(let [id,type] of Object.entries({map:2,mask:4,overlay:5}))$(id).onclick=()=>{let p=document.createElement('canvas');p.width=W();p.height=H();draw(p.getContext('2d'),type);let name=id+(type===4?'-'+active:'');p.toBlob(b=>send(name+'.png',b))}
+$('save').onclick=()=>{send('PoseDirector.pd.json',new Blob([JSON.stringify({format:'PD_REGION',version:2,source,data})],{type:'application/json'}));dirty=false}
+function swap(){return !dirty||confirm((pdEN?"Replace canvas and discard unsaved edits?":'当前更改未保存，继续将替换画布。'))}
+$('sample').onclick=()=>{if(swap())demo()};$('open').onclick=()=>$('file').click()
+const unit=x=>Number.isFinite(x)&&x>=0&&x<=1
+$('file').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f||!swap())return
+ try{if(/\.json$/i.test(f.name)){
+ importData(JSON.parse(await f.text()))}else msg((pdEN?"Choose a .pd.json project":'请选择 .pd.json 工程'))}catch{msg((pdEN?"Check the project format":'无法导入，请检查工程格式'))}}
+function importData({format,version,data:d},changed=true){
+ if(format!=='PD_REGION'||![1,2].includes(version)||typeof d.scene!=='string'||!Number.isSafeInteger(d.next)||!Array.isArray(d.regions)||new Set(d.regions.map(r=>r.id)).size!==d.regions.length)throw Error()
+ for(let r of d.regions)if(!Number.isSafeInteger(r.id)||r.id<1||r.id>=d.next||![r.x,r.y,r.a,r.b].every(unit)||!r.a||!r.b||typeof r.enabled!=='boolean'||typeof r.name!=='string'||typeof r.desc!=='string'||!/^#[a-f0-9]{6}$/i.test(r.color)||(r.pts&&(!r.pts.length||!unit(r.size)||!r.size||!r.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(unit)))))throw Error()
+ const point=p=>Array.isArray(p)&&p.length===2&&p.every(unit)
+ const validStroke=m=>Array.isArray(m.pts)&&m.pts.length&&m.pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(x=>Number.isFinite(x)&&Math.abs(x)<4))&&unit(m.size)&&m.size>0&&unit(m.soft??0)&&unit(m.strength??1)
+ for(let r of d.regions){
+ if(r.poly&&(!Array.isArray(r.poly)||r.poly.length<3||!r.poly.every(point)))throw Error()
+ if(r.pts&&!validStroke(r))throw Error()
+ if(r.edits&&(!Array.isArray(r.edits)||!r.edits.every(m=>validStroke(m)&&typeof m.cut==='boolean'&&!m.poly)))throw Error()}
+
+ loadPic(baseImage,d,changed)
+}
+let baseImage,wanted
+$('cancel').onclick=()=>{if(swap()){discardDraft();dirty=false;window.pdClose()}}
+onkeydown=((handle)=>e=>{if(e.key==='Escape'&&!$('dlg').open){$('cancel').click();return}handle(e)})(onkeydown)
+let draftKey, draftTimer
+function discardDraft(){
+ clearTimeout(draftTimer)
+ try{sessionStorage.removeItem(draftKey)}catch{}
+}
+function writeDraft(){
+ if(!draftKey||!data)return
+ try{
+  const text=JSON.stringify({data,active})
+  if(text.length>1500000)throw Error()
+  sessionStorage.setItem(draftKey,text)
+  $('draftInfo').textContent=(pdEN?"Draft saved":'草稿已暂存')
+ }catch{$('draftInfo').textContent=(pdEN?"Draft unavailable. Save the project.":'暂存失败，请保存工程')}
+}
+function scheduleDraft(){
+ clearTimeout(draftTimer)
+ draftTimer=setTimeout(writeDraft,650)
+}
+window.addEventListener('pagehide',()=>{if(dirty)writeDraft()})
+window.pdInit=(url,state,apply,close,key)=>{
+ baseImage=url;window.pdClose=close;wanted=state?.selected
+ draftKey='PoseDirector/draft/'+key
+ let recovered=false
+ try{
+  let draft=JSON.parse(sessionStorage.getItem(draftKey))
+  if(draft?.data&&confirm((pdEN?"Restore this tab’s unapplied draft? Cancel discards it.":'此标签页有未应用的草稿。恢复草稿？取消将放弃草稿。'))){
+   wanted=draft.active
+   importData({format:'PD_REGION',version:2,data:draft.data},true)
+   recovered=true
+  }else if(draft)discardDraft()
+ }catch{$('draftInfo').textContent=(pdEN?"Draft unavailable. Save manually.":'草稿不可用，请手动保存')}
+ if(!recovered){
+  if(state)importData({format:'PD_REGION',version:2,data:state.data},false)
+  else loadPic(url,{scene:'',regions:[],next:1})
+ }
+ $('apply').onclick=()=>{
+  try{
+   let index=$('fmt').selectedIndex
+   function format(i){$('fmt').selectedIndex=i;preview();return $('output').value}
+   let moss=format(0),regions=JSON.parse(format(1)),prompt=format(2)
+   $('fmt').selectedIndex=index
+   let p=document.createElement('canvas');p.width=W();p.height=H()
+   function png(type){draw(p.getContext('2d'),type);return p.toDataURL('image/png').split(',')[1]}
+   apply({version:1,data,regions,moss,prompt,selected:active??null,map:png(2),mask:png(4)})
+   discardDraft();dirty=false;close()
+  }catch(e){msg((pdEN?"Apply failed · ":'应用失败 · ')+e.message)}
+ }
+}
+window.pdCanClose=()=>{if(!swap())return false;discardDraft();dirty=false;return true}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+</script></html>
