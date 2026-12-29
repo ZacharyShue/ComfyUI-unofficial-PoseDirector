@@ -1,0 +1,3 @@
+ComfyUI-unofficial PoseDirector | Stage 0.5.5a | GPL-3.0-only
+Source: https://github.com/ZacharyShue/ComfyUI-unofficial-PoseDirector/tree/v0.5.5a
+index.html is an exact copy of web/stage.html. Three.js is included under MIT. Optional Handy Work poses are fetched only on request.
