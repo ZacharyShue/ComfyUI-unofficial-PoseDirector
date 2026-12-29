@@ -1,6 +1,6 @@
 # ComfyUI-unofficial PoseDirector
 
-[简体中文](README.zh-CN.md) · [Getting started](docs/GUIDE.md) · [Examples](examples) · [Changes](CHANGELOG.md)
+**[Open Stage in your browser ↗](https://zacharyshue.github.io/ComfyUI-unofficial-PoseDirector/?lang=en)** · [简体中文](README.zh-CN.md) · [Getting started](docs/GUIDE.md) · [Examples](examples) · [Changes](CHANGELOG.md)
 
 PoseDirector offers a lightweight, visual way to pose people and frame reference images for image generation in ComfyUI.
 
@@ -14,7 +14,7 @@ The broom is a cylinder and a cone. The hat uses the same shapes at different pr
 
 ## Try a pose
 
-Download this repository and open [web/stage.html](web/stage.html) locally in a desktop browser with WebGL 2. Save the file itself, not the GitHub page. No ComfyUI server is needed for this preview.
+[Launch the 3D editor](https://zacharyshue.github.io/ComfyUI-unofficial-PoseDirector/?lang=en) in a desktop browser with WebGL 2. No installation or ComfyUI server is needed. You can also download this repository and open [web/stage.html](web/stage.html) offline. The standalone editor processes imported images locally. Save a scene JSON before refreshing or closing the tab.
 
 1. Choose **Open scene** and load [Stage-FollowBar.stage.json](examples/Stage-FollowBar.stage.json).
 2. In **Props**, select the bar. Change **Gap Y** from 1.09 to 1.13 m. Both hands should follow the bar.

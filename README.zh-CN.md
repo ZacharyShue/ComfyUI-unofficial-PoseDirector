@@ -1,6 +1,6 @@
 # ComfyUI-unofficial PoseDirector
 
-[English](README.md) · [上手教程](docs/GUIDE.zh-CN.md) · [示例文件](examples) · [版本记录](CHANGELOG.md)
+**[在线体验三维编辑器 ↗](https://zacharyshue.github.io/ComfyUI-unofficial-PoseDirector/?lang=zh)** · [English](README.md) · [上手教程](docs/GUIDE.zh-CN.md) · [示例文件](examples) · [版本记录](CHANGELOG.md)
 
 PoseDirector 希望为不容易用文字描述人物动作的创作者，提供一种轻量、直观的摆姿和构图方式。
 
@@ -14,7 +14,7 @@ PoseDirector 希望为不容易用文字描述人物动作的创作者，提供�
 
 ## 先试一个动作
 
-下载仓库后，用支持 WebGL 2 的桌面浏览器打开本地 [web/stage.html](web/stage.html)。独立体验不需要启动 ComfyUI。界面默认英文，点击顶部的「中文」切换。切换会重新打开编辑器，请先保存或应用。
+用支持 WebGL 2 的桌面浏览器[直接打开中文版 Stage](https://zacharyshue.github.io/ComfyUI-unofficial-PoseDirector/?lang=zh)，无需安装或启动 ComfyUI。也可以下载仓库后打开本地 [web/stage.html](web/stage.html) 离线使用。独立编辑器在浏览器本地处理导入的图片。刷新、切换语言或关闭页面前，请先保存场景 JSON。
 
 1. 点击「打开场景」，选择 [Stage-FollowBar.stage.json](examples/Stage-FollowBar.stage.json)。
 2. 在「道具」中选择横杆，把「离地 Y」从 1.09 米改成 1.13 米，观察两只手是否一起抬高。
